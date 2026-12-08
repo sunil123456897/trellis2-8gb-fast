@@ -55,7 +55,42 @@ BIT_EXACT_PASS = True
 
 ---
 
-## Installation
+## Setup with an AI Coding Agent (1-Prompt Auto-Install)
+
+Using **Antigravity, Claude Code, Cursor, Codex, or Gemini CLI**? Paste this prompt into your agent — it will inspect your GPU/OS, install matching CUDA wheels, download the weights, verify `0.00e+00` bit-exactness, and give you tuned commands for your exact hardware:
+
+```text
+Set up and verify `trellis2-8gb-fast` on my machine and tune it for my exact hardware. Follow these steps strictly without modifying `third_party/TRELLIS.2`:
+
+1. **Probe my environment first:**
+   - Detect OS (Windows / Linux), Python 3.12 path, NVIDIA GPU model, VRAM, driver/CUDA version, and compute capability (`nvidia-smi --query-gpu=name,memory.total,compute_cap --format=csv`).
+   - Check free disk space (needs >= 20 GB for checkpoints + venv) and check whether Blender 4.x/5.x is installed (`blender --version` or standard Blender Foundation paths).
+
+2. **Prepare repo & isolated virtualenv:**
+   - Ensure the `third_party/TRELLIS.2` submodule is initialized (`git submodule update --init --recursive`).
+   - Create an isolated Python 3.12 virtualenv (`.venv-trellis2`).
+   - Install PyTorch + torchvision matching my GPU architecture (e.g. CUDA 12.4 for Ampere/Ada `sm_86`/`sm_89`, CUDA 12.8/13.0 for Blackwell `sm_120`).
+   - Install the required TRELLIS.2 CUDA extensions (`flash-attn`, `flex_gemm`, `cumesh`, `nvdiffrast`, `o_voxel`) using prebuilt wheels for my Python/Torch/CUDA/arch where available, or build them cleanly from source following `third_party/TRELLIS.2/setup.sh`. On Windows, always import `torch` before CUDA extensions and run Python with `-X utf8`.
+   - Install `pip install -r requirements.txt`.
+
+3. **Download checkpoints:**
+   - Run `python -X utf8 scripts/download_models.py` (or reuse an existing local `models/` directory via `--models-root` / `TRELLIS2_MODELS_ROOT` if I already have `TRELLIS.2-4B` cached).
+
+4. **Verify installation (mandatory gates):**
+   - Run `python -X utf8 tests/test_smoke.py` and confirm `ALL_SMOKE_TESTS_PASS`.
+   - Run `python -X utf8 run_3d.py --verify-bit-exact` and confirm `BIT_EXACT_PASS = True` (`0.00000000e+00` across all 3 checks).
+   - If any wheel or extension fails to import, diagnose and fix the exact mismatch rather than skipping verification.
+
+5. **Give me ready-to-run commands tuned to my VRAM:**
+   - <= 8 GB VRAM: `--dit-offload auto` (`1024_cascade`, `remesh-res 1024`, `tex-size 4096`)
+   - 12–16 GB VRAM: `--dit-offload auto --block-threshold 60000` (faster DiT without block streaming on typical meshes)
+   - >= 24 GB VRAM: `--dit-offload none` (resident DiTs; optionally `--pipeline-type 1536_cascade`)
+   - Output exact copy-pasteable commands for both `run_3d.py` (general props/objects) and `run_character.py` (front-facing characters, including `--blender` if Blender was found).
+```
+
+---
+
+## Manual Installation
 
 ### 1. Clone with the pinned `TRELLIS.2` submodule
 ```bash
