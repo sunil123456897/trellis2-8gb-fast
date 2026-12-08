@@ -2,7 +2,7 @@
 
 **Bit-exact (`0.00e+00`) lossless 8 GB VRAM runner for [Microsoft TRELLIS.2-4B](https://github.com/microsoft/TRELLIS.2) — with a dedicated universal Character Studio pipeline.**
 
-Run full native `BF16/FP16` `1024_cascade` Image-to-3D generation and 4K PBR GLB baking on consumer **8 GB GPUs** (RTX 3060 / 4060 / 5060, Windows 11 & Linux) with **zero quantization**, **zero upstream edits**, and **5×–400× faster loading, UV dilation, and character post-processing**.
+Run full native `BF16/FP16` `1024_cascade` Image-to-3D generation and 4K PBR GLB baking on consumer **8 GB GPUs** (RTX 3060 / 4060 / 5060, Windows 10/11 & Linux) with **zero quantization**, **zero upstream edits**, and **5×–400× faster loading, UV dilation, and character post-processing**.
 
 <p align="center">
   <img src="assets/showcase_character_6views.jpg" width="72%" alt="6-view Cycles audit render">
@@ -24,7 +24,7 @@ Run full native `BF16/FP16` `1024_cascade` Image-to-3D generation and 4K PBR GLB
 
 ---
 
-## Verified Benchmarks (NVIDIA RTX 5060 · 8 GB VRAM · Windows 11)
+## Verified Benchmarks (NVIDIA RTX 5060 · 8 GB VRAM · Windows 10)
 
 All numbers measured on `NVIDIA GeForce RTX 5060` (`8,123 MB` VRAM, Blackwell `sm_120`, `PyTorch 2.10 + CUDA 13.0`):
 
