@@ -94,7 +94,7 @@ Set up and verify `trellis2-8gb-fast` on my machine and tune it for my exact har
 
 ### 1. Clone with the pinned `TRELLIS.2` submodule
 ```bash
-git clone --recursive https://github.com/<your-username>/trellis2-8gb-fast.git
+git clone --recursive https://github.com/sunil123456897/trellis2-8gb-fast.git
 cd trellis2-8gb-fast
 ```
 
