@@ -1,0 +1,33 @@
+# Python & virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+.venv*/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Model weights, caches, and generated 3D outputs
+models/
+outputs/
+runs/
+*.glb
+*.gltf
+*.obj
+*.ply
+*.fbx
+*.blend
+*.blend1
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.npz
+
+# Secrets & local environment
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
